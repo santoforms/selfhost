@@ -1,6 +1,6 @@
 # Santo Forms
 
-Self-host Santo Forms, the form and checklist app, with Docker Compose. Version 0.1.0-rc.3, image `ghcr.io/santoforms/selfhost:0.1.0-rc.3@sha256:700000df2b60344d8a44839d2a70834fb39875cb7db516b6b9de9f5023f4371f`.
+Self-host Santo Forms, the form and checklist app, with Docker Compose. Version 0.1.0, image `ghcr.io/santoforms/selfhost:0.1.0@sha256:381c0bf7939b1a36d9d914180a331a4a345923661e9395ff0d498f987e7ee5bb`.
 
 You download one file, `docker-compose.yml`: `standard/` is the default; `gvisor/` also sandboxes the document converter
 (Gotenberg) with [gVisor](#gvisor); `coolify/` is for [Coolify](#coolify). `checki` is the app's internal name, used by its
@@ -15,7 +15,7 @@ service, the `CHECKI_*` settings and the volume `santo-forms_checki_data`.
 
 ```sh
 mkdir santo-forms && cd santo-forms
-curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0-rc.3/standard/docker-compose.yml
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/standard/docker-compose.yml
 docker compose up -d --wait
 ```
 
@@ -114,13 +114,13 @@ the restore's `docker run` line, `docker compose up -d --wait`.
 [Install gVisor](https://gvisor.dev/docs/user_guide/install/) and register `runsc` with Docker. Then switch; the data stays:
 
 ```sh
-curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0-rc.3/gvisor/docker-compose.yml
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/gvisor/docker-compose.yml
 docker compose up -d --wait
 ```
 
 ## Coolify
 
-[Coolify](https://coolify.io) v4 runs [`coolify/docker-compose.yml`](https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0-rc.3/coolify/docker-compose.yml): no published port (Coolify's
+[Coolify](https://coolify.io) v4 runs [`coolify/docker-compose.yml`](https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/coolify/docker-compose.yml): no published port (Coolify's
 proxy adds HTTPS), `BASE_URL` from the domain, the keys generated into the volume.
 
 1. New resource → Docker Compose Empty: paste that file, save.
@@ -137,9 +137,9 @@ variables.
 ## Settings
 
 Settings go into a file `.env` next to `docker-compose.yml`; [`standard/.env.example`](standard/.env.example) explains every one
-(`curl -fsSLO https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0-rc.3/standard/.env.example`). After a change, run `docker compose up -d --wait`. If the
+(`curl -fsSLO https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/standard/.env.example`). After a change, run `docker compose up -d --wait`. If the
 app does not become healthy, `docker compose logs checki` says why. More: [public-access.md](public-access.md) (address,
 HTTPS, LAN), [mail.md](mail.md), [secrets.md](secrets.md). Every version is also an archive:
-[`v0.1.0-rc.3`](https://github.com/santoforms/selfhost/archive/refs/tags/v0.1.0-rc.3.tar.gz).
+[`v0.1.0`](https://github.com/santoforms/selfhost/archive/refs/tags/v0.1.0.tar.gz).
 
 All rights reserved: see [LICENSE](LICENSE) and [TERMS.md](TERMS.md); the terms on [santoforms.eu](https://santoforms.eu/terms/app/#self-hosted) apply.
