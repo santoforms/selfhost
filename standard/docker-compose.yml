@@ -11,7 +11,7 @@ name: santo-forms
 services:
   checki:
     # The release this file is pinned to; the next release's file moves it.
-    image: ghcr.io/santoforms/selfhost:0.1.0-rc.2@sha256:e1f1c8c809d550d2e2eb412799dfd0880d84b4d0e03986609778708fa56ceaba
+    image: ghcr.io/santoforms/selfhost:0.1.0-rc.3@sha256:700000df2b60344d8a44839d2a70834fb39875cb7db516b6b9de9f5023f4371f
 
     # Port 8090 on every address. Proxy on this host: CHECKI_BIND=127.0.0.1:8090 in .env (public-access.md).
     ports:
