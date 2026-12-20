@@ -1,6 +1,19 @@
 # Santo Forms
 
-Self-host Santo Forms, the form and checklist app, with Docker Compose. Version 0.1.0, image `ghcr.io/santoforms/selfhost:0.1.0@sha256:381c0bf7939b1a36d9d914180a331a4a345923661e9395ff0d498f987e7ee5bb`.
+**[Santo Forms](https://santoforms.eu/) is a form builder for forms that must hold up later.** Build a form by hand,
+from a PDF or photo with the optional AI builder, or from a [template](https://santoforms.eu/templates/); people fill it
+in the browser on any device, and every submission is kept as a final PDF plus its data.
+
+- **Rich forms**: text, numbers, dates, choices, tables of rows, photos and files, handwritten signatures, barcodes and
+  QR codes; formulas compute totals as people type, and questions show only when they apply.
+- **Your PDFs, fillable**: place fields on an existing PDF and fill it in the browser.
+- **Records that hold up**: a submitted form is final and can be sealed with a cryptographic signature; a correction
+  is a new, linked submission.
+- **Delivery**: each submission can go out by email (with the PDF), by webhook, or to your own S3 bucket or SFTP server.
+- **Teams**: share forms with users or groups; roles separate form builders, user admins and people who only fill in.
+
+**This repository runs Santo Forms on your own server with Docker Compose or [Coolify](#coolify)**
+(version 0.1.1). No server of your own? Use the hosted app at <https://app.santoforms.eu/>.
 
 You download one file, `docker-compose.yml`: `standard/` is the default; `gvisor/` also sandboxes the document converter
 (Gotenberg) with [gVisor](#gvisor); `coolify/` is for [Coolify](#coolify). `checki` is the app's internal name, used by its
@@ -15,7 +28,7 @@ service, the `CHECKI_*` settings and the volume `santo-forms_checki_data`.
 
 ```sh
 mkdir santo-forms && cd santo-forms
-curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/standard/docker-compose.yml
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.1/standard/docker-compose.yml
 docker compose up -d --wait
 ```
 
@@ -81,7 +94,7 @@ migrations run at start. Replace `X.Y.Z` (and `standard` by `gvisor` if you use 
 curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/vX.Y.Z/standard/docker-compose.yml
 docker compose pull && docker compose up -d --wait
 ```
-It pins `…:X.Y.Z@sha256:…` (edit by hand, or Renovate / Dependabot do it); [Coolify](#coolify) from this repo updates with it.
+The file pins the version's image; Renovate / Dependabot can update that line for you. [Coolify](#coolify): see there.
 
 ## Backup and restore
 
@@ -114,13 +127,13 @@ the restore's `docker run` line, `docker compose up -d --wait`.
 [Install gVisor](https://gvisor.dev/docs/user_guide/install/) and register `runsc` with Docker. Then switch; the data stays:
 
 ```sh
-curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/gvisor/docker-compose.yml
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/santoforms/selfhost/v0.1.1/gvisor/docker-compose.yml
 docker compose up -d --wait
 ```
 
 ## Coolify
 
-[Coolify](https://coolify.io) v4 runs [`coolify/docker-compose.yml`](https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/coolify/docker-compose.yml): no published port (Coolify's
+[Coolify](https://coolify.io) v4 runs [`coolify/docker-compose.yml`](https://raw.githubusercontent.com/santoforms/selfhost/v0.1.1/coolify/docker-compose.yml): no published port (Coolify's
 proxy adds HTTPS), `BASE_URL` from the domain, the keys generated into the volume.
 
 1. New resource → Docker Compose Empty: paste that file, save.
@@ -137,9 +150,9 @@ variables.
 ## Settings
 
 Settings go into a file `.env` next to `docker-compose.yml`; [`standard/.env.example`](standard/.env.example) explains every one
-(`curl -fsSLO https://raw.githubusercontent.com/santoforms/selfhost/v0.1.0/standard/.env.example`). After a change, run `docker compose up -d --wait`. If the
+(`curl -fsSLO https://raw.githubusercontent.com/santoforms/selfhost/v0.1.1/standard/.env.example`). After a change, run `docker compose up -d --wait`. If the
 app does not become healthy, `docker compose logs checki` says why. More: [public-access.md](public-access.md) (address,
 HTTPS, LAN), [mail.md](mail.md), [secrets.md](secrets.md). Every version is also an archive:
-[`v0.1.0`](https://github.com/santoforms/selfhost/archive/refs/tags/v0.1.0.tar.gz).
+[`v0.1.1`](https://github.com/santoforms/selfhost/archive/refs/tags/v0.1.1.tar.gz).
 
 All rights reserved: see [LICENSE](LICENSE) and [TERMS.md](TERMS.md); the terms on [santoforms.eu](https://santoforms.eu/terms/app/#self-hosted) apply.

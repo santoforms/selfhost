@@ -7,7 +7,7 @@
 services:
   checki:
     # The release this file is pinned to; the next release's file moves it.
-    image: ghcr.io/santoforms/selfhost:0.1.0@sha256:381c0bf7939b1a36d9d914180a331a4a345923661e9395ff0d498f987e7ee5bb
+    image: ghcr.io/santoforms/selfhost:0.1.1@sha256:8ac04bdac20d9f30624199486ff6bf693958ca23e8e74d462e9e87ff9458a431
 
     networks:
       default:
